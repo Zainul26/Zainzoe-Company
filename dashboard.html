@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <title>Zainzoe • Beranda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAV TOP -->
+  <div class="nav">
+    <div class="logo">Zainzoe</div>
+    <div class="navmenu" style="margin-left:auto">
+      <a class="btn ghost" href="/dashboard.html">Beranda</a>
+      <a class="btn ghost" href="/chat.html">Chat</a>
+      <a class="btn ghost" href="/profile.html">Profil</a>
+      <a class="btn ghost" onclick="logout()">Keluar</a>
+      <span id="userInfo" class="userpill" style="margin-left:6px">
+        <img id="userAvatar" class="avatar" src="/uploads/_na.png" onerror="this.src='https://i.pravatar.cc/100?img=5'">
+        <span id="userName">...</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- NOTIF DROPDOWN -->
+  <div id="bellPanel" class="card" style="display:none;position:absolute;right:24px;z-index:50;max-width:420px">
+    <div style="font-weight:700;margin-bottom:6px">Notifikasi</div>
+    <div id="bellList" class="small"></div>
+  </div>
+  <div id="notif" class="toast" style="display:none"></div>
+
+  <!-- VIEW SEEKER -->
+  <div id="seekerView" style="display:none">
+    <div class="grid" style="grid-template-columns:2fr 1fr">
+      <section class="card">
+        <div class="grid" style="grid-template-columns:1fr 160px">
+          <input id="homeSearch" class="input" placeholder="Cari layanan...">
+          <button class="btn" onclick="loadHomeServices()">Lihat Layanan</button>
+        </div>
+        <div style="margin-top:8px">
+          <select id="srvStatus" class="input" style="max-width:160px" onchange="loadHomeServices()">
+            <option value="">Semua status</option>
+            <option value="tersedia">tersedia</option>
+            <option value="sibuk">sibuk</option>
+          </select>
+        </div>
+        <div id="homeServices" style="margin-top:10px"></div>
+      </section>
+
+      <aside>
+        <section class="card">
+          <h4>Pesanan Aktif</h4>
+          <div id="activeOrders"></div>
+        </section>
+
+        <section class="card" style="margin-top:10px">
+          <h4>Butuh Jasa?</h4>
+          <input id="jobTitle" class="input" placeholder="Judul kebutuhan">
+          <input id="jobBudget" class="input" placeholder="Budget (Rp)">
+          <textarea id="jobDesc" class="input" placeholder="Deskripsi"></textarea>
+          <button class="btn" onclick="createJobPost()">Pasang</button>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- VIEW PROVIDER -->
+  <div id="providerView" style="display:none">
+    <div class="grid" style="grid-template-columns:2fr 1fr">
+      <section class="card">
+        <h3>Postingan Pencari Jasa</h3>
+        <div class="grid" style="grid-template-columns:1fr 160px">
+          <input id="jobsSearch" class="input" placeholder="Cari postingan...">
+          <button class="btn" onclick="loadJobs()">Muat</button>
+        </div>
+        <div id="jobsList" style="margin-top:10px"></div>
+      </section>
+
+      <aside>
+        <section class="card">
+          <h4>Pesanan Aktif</h4>
+          <div id="activeOrders"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Navigation (mobile) -->
+<nav class="mobile-nav">
+  <div class="tabbar">
+    <a href="/dashboard.html" data-tab="home" class="active">
+      <div class="icon">🏠</div><div>Beranda</div>
+    </a>
+    <a href="/chat.html" data-tab="chat">
+      <div class="icon">💬</div><div>Chat</div>
+    </a>
+    <a href="/profile.html" data-tab="profile">
+      <div class="icon">👤</div><div>Profil</div>
+    </a>
+  </div>
+</nav>
+
+<script>
+// highlight tab (tanpa ubah app.js)
+document.querySelectorAll('.mobile-nav a').forEach(a=>{
+  if(a.getAttribute('href')===location.pathname) a.classList.add('active');
+});
+</script>
+</body>
+</html>

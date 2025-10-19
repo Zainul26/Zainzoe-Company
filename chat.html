@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <title>Zainzoe • Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAV TOP -->
+  <div class="nav">
+    <div class="logo">Zainzoe</div>
+    <div class="navmenu" style="margin-left:auto">
+      <a class="btn ghost" href="/dashboard.html">Beranda</a>
+      <a class="btn ghost" href="/chat.html">Chat</a>
+      <a class="btn ghost" href="/profile.html">Profil</a>
+      <a class="btn ghost" onclick="logout()">Keluar</a>
+      <span id="userInfo" class="userpill" style="margin-left:6px">
+        <img id="userAvatar" class="avatar" src="/uploads/_na.png" onerror="this.src='https://i.pravatar.cc/100?img=5'">
+        <span id="userName">...</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- NOTIF DROPDOWN -->
+  <div id="bellPanel" class="card" style="display:none;position:absolute;right:24px;z-index:50;max-width:420px">
+    <div style="font-weight:700;margin-bottom:6px">Notifikasi</div>
+    <div id="bellList" class="small"></div>
+  </div>
+  <div id="notif" class="toast" style="display:none"></div>
+
+  <div class="grid" style="grid-template-columns:2fr 1fr">
+    <!-- ORDER CHAT -->
+    <section class="card">
+      <h3>Chat Order</h3>
+      <div class="grid" style="grid-template-columns:160px 1fr auto">
+        <input id="chatOrderId" class="input" placeholder="ID Order">
+        <input id="chatText" class="input" placeholder="Tulis pesan" onkeydown="if(event.key==='Enter'){sendChat();}">
+        <button class="btn" onclick="sendChat()">Kirim</button>
+      </div>
+      <div id="chatBox" class="chat-wrap" style="margin-top:8px"></div>
+
+      <div class="card" style="margin-top:10px">
+        <div class="small" style="opacity:.8;margin-bottom:6px">Order Saya</div>
+        <div id="myOrders"></div>
+      </div>
+    </section>
+
+    <!-- DM CHAT -->
+    <section class="card">
+      <h3>Direct Chat</h3>
+      <div class="grid" style="grid-template-columns:1fr auto">
+        <input id="dmTo" class="input" placeholder="Email tujuan">
+        <button class="btn" onclick="sendDM()">Kirim</button>
+      </div>
+      <div id="dmBox" class="chat-wrap" style="margin-top:8px"></div>
+      <div class="grid" style="grid-template-columns:1fr auto; margin-top:8px">
+        <input id="dmText" class="input" placeholder="Tulis pesan" onkeydown="if(event.key==='Enter'){sendDM();}">
+        <button class="btn" onclick="sendDM()">Kirim</button>
+      </div>
+
+      <div class="card" style="margin-top:10px">
+        <div class="small" style="opacity:.8;margin-bottom:6px">Kontak Terakhir</div>
+        <div id="recentDMs"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Bottom Navigation (mobile) -->
+<nav class="mobile-nav">
+  <div class="tabbar">
+    <a href="/dashboard.html" data-tab="home">
+      <div class="icon">🏠</div><div>Beranda</div>
+    </a>
+    <a href="/chat.html" data-tab="chat" class="active">
+      <div class="icon">💬</div><div>Chat</div>
+    </a>
+    <a href="/profile.html" data-tab="profile">
+      <div class="icon">👤</div><div>Profil</div>
+    </a>
+  </div>
+</nav>
+</body>
+</html>

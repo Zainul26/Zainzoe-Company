@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Zainzoe • Admin</title>
+  <link rel="stylesheet" href="/styles.css"/>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="container">
+  <div class="nav">
+    <div class="logo">Zainzoe Admin</div>
+    <div class="navmenu" style="margin-left:auto">
+      <a class="btn ghost" href="/dashboard.html">Beranda</a>
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:2fr 1fr">
+    <section class="card">
+      <h3>Verifikasi KYC</h3>
+      <div id="kycList">Memuat...</div>
+    </section>
+
+    <section class="card">
+      <h3>Kontrol Biaya & Tagihan</h3>
+      <div class="grid" style="grid-template-columns:1fr auto">
+        <input id="feeInput" class="input" placeholder="Fee per akun (Rp)">
+        <button class="btn" onclick="setFee()">Simpan Fee</button>
+      </div>
+      <div style="margin-top:8px; display:flex; gap:8px">
+        <button class="btn ghost" onclick="runInvoice()">Tagihan Bulan Ini</button>
+        <button class="btn" onclick="exportInvoices()">Download PDF</button>
+      </div>
+      <div id="invoiceList" style="margin-top:10px"></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

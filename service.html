@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <title>Detail Layanan • Zainzoe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <div class="nav">
+    <div class="logo">Zainzoe</div>
+    <div class="navmenu" style="margin-left:auto">
+      <a class="btn ghost" href="/dashboard.html">Beranda</a>
+      <a class="btn ghost" href="/chat.html">Chat</a>
+      <a class="btn ghost" href="/profile.html">Profil</a>
+      <a class="btn ghost" onclick="logout()">Keluar</a>
+    </div>
+  </div>
+
+  <section class="card" id="svcBox">Memuat...</section>
+
+</div>
+
+<nav class="mobile-nav">
+  <div class="tabbar">
+    <a href="/dashboard.html"><div class="icon">🏠</div><div>Beranda</div></a>
+    <a href="/chat.html"><div class="icon">💬</div><div>Chat</div></a>
+    <a href="/profile.html"><div class="icon">👤</div><div>Profil</div></a>
+  </div>
+</nav>
+
+<script>
+(async ()=>{
+  const id = new URLSearchParams(location.search).get('id');
+  const svc = await fetch('/api/service.get?id='+id,{credentials:'include'}).then(r=>r.json());
+  const rating = (Number(svc.avg_rating||0)).toFixed(1);
+  const badge = (svc.kyc_badge? `<span class="pill pill-green">Terverifikasi</span>`:'');
+  const tags = (svc.tags||[]).map(t=>`<span class="pill">${t}</span>`).join(' ');
+  const featured = (svc.featured_until && new Date(svc.featured_until)>new Date()) ? `<span class="pill pill-yellow">Featured</span>`:'';
+
+  svcBox.innerHTML = `
+    <h2>Layanan</h2>
+    <div class="small">Penyedia: ${svc.provider_name} ${badge} • Rp${svc.base_price} • ⭐ ${rating} (${svc.reviews_count||0}) ${featured}</div>
+    <div style="margin:8px 0">${tags}</div>
+
+    <div class="card" style="margin-top:8px">
+      <div class="small" style="opacity:.8;margin-bottom:6px">Kontak</div>
+      <div class="small">Email: ${svc.provider_email}</div>
+      <div class="small">Nomor: ${svc.provider_phone||'-'}</div>
+      <div class="small">Alamat: ${svc.provider_address||'-'}</div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 140px; margin-top:12px">
+      <input id="couponCode" class="input" placeholder="Kode kupon (opsional)">
+      <button class="btn outline" onclick="validateCoupon()">Validasi</button>
+    </div>
+
+    <button class="btn" style="margin-top:10px" onclick="createOrder(${id})">Buat Order</button>
+  `;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <title>Zainzoe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAV TOP -->
+  <div class="nav">
+    <div class="logo">Zainzoe</div>
+    <div class="navmenu" style="margin-left:auto">
+      <a class="btn ghost" href="/login.html">Masuk</a>
+      <a class="btn ghost" href="/register.html">Daftar</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="card" style="display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center">
+    <div>
+      <h1>Marketplace Jasa Profesional</h1>
+      <p>Zainzoe menghubungkan pencari & penyedia jasa dengan escrow aman, nego harga, dan ulasan.</p>
+      <div class="grid" style="grid-template-columns:1fr 160px">
+        <input id="q" class="input" placeholder="Cari: desain logo, servis AC, cuci mobil...">
+        <a class="btn" href="/login.html">Lihat Layanan</a>
+      </div>
+      <div class="small" style="opacity:.8;margin-top:6px">*Anda harus <b>Masuk</b> untuk memesan.</div>
+    </div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="hero">
+  </section>
+
+  <section class="card" style="margin-top:12px">
+    <h3>Layanan Populer</h3>
+    <div id="popular" class="grid" style="grid-template-columns:repeat(3,1fr)"></div>
+  </section>
+</div>
+
+<!-- Bottom Navigation (mobile) -->
+<nav class="mobile-nav">
+  <div class="tabbar">
+    <a href="/index.html" data-tab="home" class="active">
+      <div class="icon">🏠</div><div>Beranda</div>
+    </a>
+    <a href="/login.html" data-tab="chat">
+      <div class="icon">💬</div><div>Chat</div>
+    </a>
+    <a href="/login.html" data-tab="profile">
+      <div class="icon">👤</div><div>Profil</div>
+    </a>
+  </div>
+</nav>
+
+<script>
+// contoh dummy populer (biar ada isi di landing), tidak ganggu fitur
+const el = document.getElementById('popular');
+if(el){
+  const items = [
+    {t:'Desain Logo Minimalis',p:'Mulai Rp150.000'},
+    {t:'Cuci AC Rumah',p:'Mulai Rp200.000'},
+    {t:'Fotografer Produk',p:'Mulai Rp300.000'},
+  ];
+  el.innerHTML = items.map(x=>`
+    <div class="card small">
+      <div style="font-weight:700">${x.t}</div>
+      <div style="opacity:.8">${x.p}</div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>

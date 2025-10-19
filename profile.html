@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <title>Zainzoe • Profil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAV TOP -->
+  <div class="nav">
+    <div class="logo">Zainzoe</div>
+    <div class="navmenu" style="margin-left:auto">
+      <a class="btn ghost" href="/dashboard.html">Beranda</a>
+      <a class="btn ghost" href="/chat.html">Chat</a>
+      <a class="btn ghost" href="/profile.html">Profil</a>
+      <a class="btn ghost" onclick="logout()">Keluar</a>
+      <span id="userInfo" class="userpill" style="margin-left:6px">
+        <img id="userAvatar" class="avatar" src="/uploads/_na.png" onerror="this.src='https://i.pravatar.cc/100?img=5'">
+        <span id="userName">...</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- NOTIF -->
+  <div id="bellPanel" class="card" style="display:none;position:absolute;right:24px;z-index:50;max-width:420px">
+    <div style="font-weight:700;margin-bottom:6px">Notifikasi</div>
+    <div id="bellList" class="small"></div>
+  </div>
+  <div id="notif" class="toast" style="display:none"></div>
+
+  <!-- GRID PROFIL -->
+  <div class="grid profile-grid">
+    <!-- KIRI: DATA PROFIL + KYC -->
+    <section class="card profile-card">
+      <h2>Profil</h2>
+
+      <div class="profile-head">
+        <div class="profile-avatar">
+          <img id="avatarPreview" class="avatar-xl" src="/uploads/_na.png" onerror="this.src='https://i.pravatar.cc/150?img=12'">
+          <input id="avatarFile" type="file" accept="image/*" hidden>
+          <button id="btnAvatar" class="btn outline w-full">Ubah Foto</button>
+        </div>
+
+        <div class="profile-form">
+          <input id="nameInput" class="input" placeholder="Nama lengkap">
+          <textarea id="bioInput" class="input" placeholder="Bio singkat" rows="2"></textarea>
+          <input id="phoneInput" class="input" placeholder="Nomor telepon">
+          <input id="addressInput" class="input" placeholder="Alamat">
+          <button id="btnSaveProfile" class="btn">Simpan</button>
+        </div>
+      </div>
+
+      <div class="kyc-card">
+        <div class="kyc-head">
+          <h3 style="margin:0">Status KYC: <span id="kycStatus">unverified</span></h3>
+          <span id="kycBadge" class="kyc-badge" style="display:none">Terverifikasi</span>
+        </div>
+        <div class="kyc-body">
+          <div class="kyc-uploader">
+            <div class="label">Upload KTP</div>
+            <input id="kycKtp" type="file" accept="image/*" class="input">
+          </div>
+          <div class="kyc-uploader">
+            <div class="label">Upload Selfie</div>
+            <input id="kycSelfie" type="file" accept="image/*" class="input">
+          </div>
+        </div>
+        <button id="btnSendKyc" class="btn">Kirim Verifikasi</button>
+        <p class="small" style="opacity:.85;margin-top:8px">
+          Setelah disetujui admin, akun provider akan menampilkan label <b>Terverifikasi</b>.
+        </p>
+      </div>
+    </section>
+
+    <!-- KANAN: DOMPET + LAYANAN SAYA -->
+    <aside class="profile-side">
+      <!-- DOMPET -->
+      <section class="card wallet-card">
+        <h2>Dompet</h2>
+        <div class="balance">Saldo: <b>Rp<span id="balance">0</span></b></div>
+
+        <div class="wallet-grid">
+          <input id="topupAmount" class="input" placeholder="Nominal top-up">
+          <button id="btnTopup" class="btn">Top-up</button>
+
+          <input id="transferEmail" class="input" placeholder="Email tujuan">
+          <input id="transferAmount" class="input" placeholder="Nominal transfer">
+          <button id="btnTransfer" class="btn">Transfer</button>
+        </div>
+
+        <details class="tx-details" style="margin-top:8px">
+          <summary>Riwayat transaksi</summary>
+          <div id="txList" class="tx-list"></div>
+        </details>
+      </section>
+
+      <!-- LAYANAN SAYA (hanya provider) -->
+      <section class="card myservices-card">
+        <h2>Layanan Saya (Provider)</h2>
+        <div id="myServices" class="small" style="margin-bottom:8px"></div>
+
+        <div class="service-add">
+          <input id="svcTitle" class="input" placeholder="Judul layanan">
+          <input id="svcPrice" class="input" placeholder="Harga dasar (Rp)">
+          <select id="newServiceStatus" class="input">
+            <option value="tersedia">tersedia</option>
+            <option value="sibuk">sibuk</option>
+          </select>
+          <button id="btnAddService" class="btn">Tambah</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<!-- Bottom Navigation (mobile) -->
+<nav class="mobile-nav">
+  <div class="tabbar">
+    <a href="/dashboard.html" data-tab="home">
+      <div class="icon">🏠</div><div>Beranda</div>
+    </a>
+    <a href="/chat.html" data-tab="chat">
+      <div class="icon">💬</div><div>Chat</div>
+    </a>
+    <a href="/profile.html" data-tab="profile" class="active">
+      <div class="icon">👤</div><div>Profil</div>
+    </a>
+  </div>
+</nav>
+
+<script>
+/* Hook tombol & preview avatar — (logika kirim tetap di app.js) */
+document.getElementById('btnAvatar')?.addEventListener('click', ()=> {
+  document.getElementById('avatarFile').click();
+});
+document.getElementById('avatarFile')?.addEventListener('change', (e)=>{
+  const f = e.target.files?.[0]; if(!f) return;
+  const url = URL.createObjectURL(f);
+  document.getElementById('avatarPreview').src = url;
+});
+
+/* Tandai tab aktif (cadangan jika app.js belum melakukannya) */
+document.querySelectorAll('.mobile-nav a').forEach(a=>{
+  if(a.getAttribute('href')===location.pathname) a.classList.add('active');
+});
+</script>
+</body>
+</html>

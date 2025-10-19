@@ -1,0 +1,25 @@
+
+<!doctype html><html><head>
+<meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/>
+<title>Zainzoe</title>
+<link rel='stylesheet' href='/styles.css'/>
+<script src="/socket.io/socket.io.js"></script>
+<script defer src='/app.js'></script>
+</head><body>
+<div class="container">
+  <div class="nav"><div class="logo">Zainzoe</div></div>
+  <div class="card" style="max-width:620px;margin:40px auto">
+    <h2>Daftar Akun</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <input id="name" class="input" placeholder="Nama lengkap">
+      <select id="role" class="input">
+        <option value="seeker">Pencari Jasa</option>
+        <option value="provider">Penyedia Jasa</option>
+      </select>
+    </div>
+    <input id="email" class="input" placeholder="Email" style="margin-top:8px">
+    <input id="password" type="password" class="input" placeholder="Kata sandi" style="margin-top:8px">
+    <button class="btn" style="margin-top:12px" onclick="register()">Buat Akun</button>
+  </div>
+</div>
+</body></html>
